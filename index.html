@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S.Q.U.E. Ventures | Strategy. Quality. Unity. Execution.</title>
+<meta name="description" content="Plain-English guides for buying land, property and vehicles. Start with the free buyer's checklist.">
+<style>
+  :root{--bg:#0f1b2d;--card:#16263d;--ink:#f4f1ea;--muted:#a9b4c4;--gold:#d9a441;--line:#27405f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{padding:56px 0 24px}
+  .brand{letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-size:.8rem;font-weight:700}
+  h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.15;margin:.4em 0}
+  p.lead{color:var(--muted);font-size:1.1rem;margin:0 0 24px}
+  .btn{display:inline-block;background:var(--gold);color:#1a1405;font-weight:700;padding:14px 22px;border-radius:10px;text-decoration:none}
+  .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+  section{padding:28px 0;border-top:1px solid var(--line)}
+  h2{font-size:1.35rem;margin:0 0 12px}
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .card b{color:var(--gold)}
+  form{display:none;gap:8px;margin-top:16px;flex-wrap:wrap}
+  form.on{display:flex}
+  input[type=email]{flex:1 1 220px;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0b1626;color:var(--ink);font-size:1rem}
+  button{border:0;cursor:pointer;font:inherit}
+  footer{padding:28px 0 56px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+  @media(max-width:480px){.btn.alt{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">S.Q.U.E. Ventures</div>
+    <h1>Buy land, property and vehicles without getting burned.</h1>
+    <p class="lead">Plain-English checklists and guides for first-time buyers. Faith. Family. Ventures.</p>
+    <a class="btn" href="checklist.html">Get the free buyer's checklist</a>
+    <a class="btn alt" href="https://www.instagram.com/goodvybes_73/" rel="noopener">Follow for daily tips</a>
+
+    <!-- Email capture: stays hidden until an endpoint is set in the script at the bottom. -->
+    <form id="signup" method="post">
+      <input type="email" name="email" placeholder="Your email" required aria-label="Email address">
+      <button class="btn" type="submit">Send me the checklist</button>
+    </form>
+  </header>
+
+  <section>
+    <h2>What S.Q.U.E. stands for</h2>
+    <div class="grid">
+      <div class="card"><b>Strategy</b><br>Know the goal and the budget before you make an offer.</div>
+      <div class="card"><b>Quality</b><br>Inspect, verify and read everything before you sign.</div>
+      <div class="card"><b>Unity</b><br>Build the right team: agent, attorney, inspector, lender.</div>
+      <div class="card"><b>Execution</b><br>Set a timeline, follow up, and close with confidence.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Start here</h2>
+    <p>The free checklist covers land, property and vehicle purchases in six steps. Print it or keep it on your phone. Check every box before you make an offer or sign anything.</p>
+    <a class="btn" href="checklist.html">Open the checklist</a>
+  </section>
+
+  <footer>
+    &copy; S.Q.U.E. Ventures LLC. General education only, not legal, financial or real estate advice.
+    Rules vary by state and county, so confirm details with a licensed professional.
+  </footer>
+</div>
+<script>
+  // To turn on email capture, put your form service URL here (for example a Formspree or ConvertKit form endpoint).
+  var SIGNUP_ENDPOINT = "";
+  if (SIGNUP_ENDPOINT) {
+    var f = document.getElementById("signup");
+    f.action = SIGNUP_ENDPOINT;
+    f.classList.add("on");
+  }
+</script>
+</body>
+</html>

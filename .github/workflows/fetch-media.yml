@@ -1,0 +1,71 @@
+name: Fetch media into the site
+
+# Copies a finished video or image (e.g. a Canva export link, which expires within the hour) into this repo,
+# so Instagram can fetch it from a permanent public link. Also saves review frames next to it.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Download link (Canva only)"
+        required: true
+        type: string
+      dest:
+        description: "Path to save it at, under pickup/ (e.g. pickup/episodes/ep01.mp4)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-media
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Download and check
+        env:
+          URL: ${{ inputs.url }}
+          DEST: ${{ inputs.dest }}
+        run: |
+          set -euo pipefail
+          case "$URL" in
+            https://media.canva.com/*|https://export-download.canva.com/*) ;;
+            *) echo "::error::Only Canva download links are allowed"; exit 1 ;;
+          esac
+          case "$DEST" in
+            pickup/*.mp4|pickup/*.png|pickup/*.jpg) ;;
+            *) echo "::error::dest must be pickup/<name>.mp4, .png or .jpg"; exit 1 ;;
+          esac
+          case "$DEST" in *..*) echo "::error::dest may not contain .."; exit 1 ;; esac
+          mkdir -p "$(dirname "$DEST")"
+          curl -fsSL --max-filesize 300000000 -o "$DEST" "$URL"
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height -of compact "$DEST"
+          if [[ "$DEST" == *.mp4 ]]; then
+            base="${DEST%.mp4}"
+            mkdir -p "$base-frames"
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$DEST")
+            for f in 0.05 0.25 0.5 0.75 0.95; do
+              t=$(python3 -c "print(round($dur*$f,2))")
+              ffmpeg -loglevel error -y -ss "$t" -i "$DEST" -frames:v 1 -vf scale=360:-2 "$base-frames/at-${f}.jpg"
+            done
+          fi
+
+      - name: Save
+        env:
+          DEST: ${{ inputs.dest }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pickup
+          git commit -m "Add $DEST"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin main && git push && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
